@@ -1,0 +1,14 @@
+# Build context for the Dockerfile (the project root)
+node_modules
+dist
+.git
+.env
+.env.*
+!.env.example
+*.local
+*.tsbuildinfo
+.DS_Store
+Dockerfile
+.dockerignore
+Makefile
+*.md

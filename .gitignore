@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+.pnpm-store/
+
+# build
+/dist
+/coverage
+.eslintcache
+*.log
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.local
+
+# env files
+.env
+.env.*
+!.env.example
+
+# local keys and tooling
+*.pem
+*.key
+*.p12
+*.pfx
+.claude/launch.json
+.claude/settings.local.json
+
+# ide
+.idea
+.vscode/*
+!.vscode/extensions.json

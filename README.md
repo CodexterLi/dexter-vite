@@ -1,22 +1,24 @@
 # dexter-vite
 
-用 Vite、React 和 TypeScript 搭建单页应用。你可以直接运行示例页，体验中英文切换、明暗主题和本地持久化计数器。接入后端后，示例页还会显示服务的健康状态。
+English | [简体中文](README.zh-CN.md)
 
-## 技术栈
+A Vite, React and TypeScript starter for single-page applications. Run the example without a backend to try English and Simplified Chinese, switch between light and dark themes, and see a counter persist across reloads. Connect a backend to see its health status.
 
-- **构建**：Vite 8 + React 19 + TypeScript（strict），React Compiler（Babel）
-- **样式**：Tailwind CSS 4，shadcn 风格组件（Radix + cva），next-themes 明暗主题，Inter 字体
-- **数据**：axios（`createRequest` 封装：命名转换、401 续期、错误归一）+ TanStack Query
-- **状态与路由**：Zustand，React Router（按路由懒加载）
-- **质量**：ESLint（含 React Hooks / React Compiler 规则）、Prettier、Vitest
-- **包管理**：pnpm（版本由 `package.json` 的 `packageManager` 固定）
+## Tech stack
 
-工程约定见 [`AGENTS.md`](AGENTS.md)，业务域的拆分规则见 [`src/features/README.md`](src/features/README.md)。
-项目文档（架构、各模块现在的行为、怎么按契约调用后端、开发和部署流程、待办）见 [`docs/README.md`](docs/README.md)。
+- **Build** — Vite 8, React 19, TypeScript in strict mode and React Compiler via Babel
+- **UI** — Tailwind CSS 4, shadcn-style components built with Radix and cva, next-themes and the Inter font
+- **Data** — TanStack Query and an Axios client (`createRequest`) that converts field names, refreshes sessions on HTTP 401 and normalizes errors
+- **State and routing** — Zustand and React Router with lazy-loaded routes
+- **Code quality** — ESLint with React Hooks and React Compiler rules, Prettier and Vitest
+- **Package manager** — pnpm, pinned in the `packageManager` field of `package.json`
 
-## 快速开始
+See [AGENTS.md](AGENTS.md) for coding conventions and the [features guide](src/features/README.md) for module boundaries.
+The [project documentation](docs/README.md) is in Chinese and covers architecture, features, API integration, development, deployment and planned work.
 
-推荐使用 Node.js 24 或 26，配合 pnpm 10.33.0。
+## Getting started
+
+We recommend Node.js 24 or 26 with pnpm 10.33.0.
 
 ```bash
 git clone https://github.com/CodexterLi/dexter-vite.git
@@ -25,88 +27,88 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开 [首页](http://localhost:5173/) 或 [示例页](http://localhost:5173/example)。没有后端也能运行，健康检查会显示「无法连接」。
+Open the [home page](http://localhost:5173/) or the [example page](http://localhost:5173/example). If no backend is running, the health check shows “Unreachable” in English. The rest of the example still works.
 
-开发服务器默认把 `/api` 和 `/health` 转发到 `http://localhost:8080`。如需更改，复制 `.env.example` 为 `.env.local` 并设置 `DEV_API_PROXY_TARGET`。所有以 `VITE_` 开头的变量都可能进入浏览器，请勿在其中存放密钥。
+By default, Vite forwards `/api` and `/health` to `http://localhost:8080` during development. To change the target, copy `.env.example` to `.env.local` and set `DEV_API_PROXY_TARGET`. Keep secrets out of `VITE_` variables because their values can appear in the browser bundle.
 
-## 常用命令
+## Common commands
 
-| 命令                                | 用途                                           |
-| ----------------------------------- | ---------------------------------------------- |
-| `pnpm dev`                          | 开发服务器                                     |
-| `pnpm build`                        | 类型检查 + 生产构建 → `dist/`                  |
-| `pnpm preview`                      | 本地预览 `dist/`                               |
-| `pnpm lint`                         | ESLint                                         |
-| `pnpm typecheck`                    | TypeScript（`tsc -b`，覆盖应用代码与配置文件） |
-| `pnpm test`                         | Vitest 单元测试（`src/**/*.test.ts`）          |
-| `pnpm format` / `pnpm format:check` | Prettier 格式化 / 检查                         |
-| `pnpm gen:api`                      | 从 `docs/api/contract.yaml` 生成接口类型       |
-| `pnpm gen:api:check`                | 检查生成的类型没有过期                         |
-| `pnpm contract:check`               | 契约副本与同级目录下各后端仓库的副本逐字节比较 |
+| Command                             | Purpose                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------ |
+| `pnpm dev`                          | Start the development server                                             |
+| `pnpm build`                        | Check types and build the production app in `dist/`                      |
+| `pnpm preview`                      | Preview the production build locally                                     |
+| `pnpm lint`                         | Run ESLint                                                               |
+| `pnpm typecheck`                    | Check application and configuration files with `tsc -b`                  |
+| `pnpm test`                         | Run Vitest unit tests in `src/**/*.test.ts`                              |
+| `pnpm format` / `pnpm format:check` | Format files with Prettier or check their formatting                     |
+| `pnpm gen:api`                      | Generate API types from `docs/api/contract.yaml`                         |
+| `pnpm gen:api:check`                | Verify that the generated types are up to date                           |
+| `pnpm contract:check`               | Compare the API contract byte for byte with sibling backend repositories |
 
-`Makefile` 提供同名快捷命令（`make gen-api`、`make contract-check`），`make check` 依次跑 lint、typecheck、test、文档检查（`make docs-check`）、生成类型检查和格式检查。
-`make upgrade` 把依赖升到最新版；TypeScript 固定在 6.x（`typescript-eslint` 还不支持 7），原因和解除方式见 `AGENTS.md`。
+The Makefile includes shortcuts such as `make gen-api` and `make contract-check`. Run `make check` for linting, type checking, unit tests, documentation checks (`make docs-check`), generated type checks and formatting checks. The documentation check is skipped if the `dx-docs` skill is unavailable.
 
-## 项目结构
+`make upgrade` updates dependencies while keeping TypeScript on 6.x. See `AGENTS.md` for the typescript-eslint compatibility constraint and when to remove the pin.
 
-```
+## Project structure
+
+```text
 dexter-vite/
-├── docs/                   # 项目文档，入口 docs/README.md
-│   └── api/contract.yaml   # 各后端脚手架共用的接口契约（逐字节相同的副本）
-├── public/                 # 静态资源（favicon）
-├── scripts/                # contract-check：比较契约副本
+├── docs/                   # Project documentation, starting at docs/README.md
+│   └── api/contract.yaml   # Shared API contract
+├── public/                 # Static assets, including the favicon
+├── scripts/                # Contract comparison script
 └── src/
-    ├── app/                # 应用壳：providers + router、根布局、薄路由组件、globals.css
-    ├── components/         # 业务中立：ui（设计系统）/ layout / common / provider
-    ├── core/               # 应用级能力：i18n（中 / 英）
-    ├── features/           # 业务域：home（首页）/ example（模板域，示例页）
-    ├── hooks/              # 跨模块 hooks；queries/ 为 React Query 数据层
-    ├── lib/                # 通用工具：api（axios 封装、与后端共用的常量）、time、clipboard、cn
-    ├── services/           # 业务 API：health
-    ├── store/              # Zustand：示例计数器（持久化）
-    ├── types/              # 跨模块类型：API 错误与请求选项、health；contract.gen.ts（生成）+ contract.ts（契约校验）
-    └── env.ts              # 浏览器可见的环境变量
+    ├── app/                # Providers, router, root layout, route components and global CSS
+    ├── components/         # Shared UI, layouts, common components and providers
+    ├── core/               # App-wide services, including English and Chinese translations
+    ├── features/           # Home page and example feature
+    ├── hooks/              # Shared hooks and TanStack Query hooks in queries/
+    ├── lib/                # API client, shared constants, time, clipboard and class utilities
+    ├── services/           # API calls, including the health check
+    ├── store/              # Zustand stores, including the persisted example counter
+    ├── types/              # Shared types, generated API types and contract checks
+    └── env.ts              # Environment variables available to the browser
 ```
 
-## 接口契约
+## API contract
 
-`docs/api/contract.yaml` 是各后端脚手架（`dexter-full`、`dexter-go`、`dexter-python`）共用的接口约定，本仓库里的是逐字节相同的副本，不要手改或格式化。
-前端用三种方式和它对齐：
+The backend scaffolds (`dexter-full`, `dexter-go` and `dexter-python`) share `docs/api/contract.yaml`. Keep this copy byte-for-byte identical to the original. Avoid editing or reformatting it by hand.
 
-- **类型**：`pnpm gen:api` 从契约生成 `src/types/contract.gen.ts`；`src/types/contract.ts` 在编译期校验手写类型（错误体、健康检查）与生成类型一致，不一致时 `pnpm typecheck` 失败。
-- **常量**：接口前缀和与后端共用的路径集中在 `src/lib/api/contract.ts`；`src/lib/api/contract.test.ts` 读取契约逐项核对，随 `pnpm test` 运行。
-- **副本**：`pnpm contract:check` 把契约和同级目录下 `../dexter-full`、`../dexter-go`、`../dexter-python` 的副本逐字节比较，没有的仓库跳过。
+- **Types** — `pnpm gen:api` generates `src/types/contract.gen.ts`. During `pnpm typecheck`, `src/types/contract.ts` checks that the handwritten error and health response types match the generated types.
+- **Constants** — `src/lib/api/contract.ts` defines the API prefix and shared paths. The tests in `src/lib/api/contract.test.ts` check them against the contract when you run `pnpm test`.
+- **Copies** — `pnpm contract:check` compares the file with copies in `../dexter-full`, `../dexter-go` and `../dexter-python`. It skips missing repositories.
 
-契约更新后：把新的 `contract.yaml` 原样拷过来 → `pnpm gen:api` → `make check`，按报错改手写类型和常量 → `pnpm contract:check`。细则见 `AGENTS.md` 的 API Contract。
+When the contract changes, copy the new `contract.yaml` into place unchanged. Run `pnpm gen:api`, then `make check`. Update handwritten types and constants as needed, then run `pnpm contract:check`. See the API Contract section of `AGENTS.md` for details.
 
-契约中的 JWT 和钱包签名是用于跨语言验证的测试样例。部署时请使用自己的密钥和签发方。
+The JWTs and wallet signatures in the contract are test fixtures for checking interoperability across languages. Use your own signing keys and issuer for deployments.
 
-## 页面
+## Pages
 
-| 路由       | 内容                                                                                                   |
-| ---------- | ------------------------------------------------------------------------------------------------------ |
-| `/`        | 首页：技术栈介绍与示例页入口（随主包加载）                                                             |
-| `/example` | 示例页（懒加载）：后端健康检查（`GET /health`）、Zustand 持久化计数器、复制 API 基址（toast + 剪贴板） |
+| Route      | Contents                                                                                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`        | The home page loads with the main bundle and introduces the stack with a link to the example.                                                                |
+| `/example` | The lazy-loaded example checks backend health (`GET /health`), persists a counter with Zustand and lets you copy the API base URL with a toast confirmation. |
 
-## 从脚手架开始一个新项目
+## Starting a new project
 
-1. [下载源码压缩包](https://github.com/CodexterLi/dexter-vite/archive/refs/heads/main.zip)，解压到新目录，保留许可证和第三方声明。修改 `package.json` 的 `name`、`index.html` 的标题与描述、`src/core/i18n/locales/*` 里的 `appName`、`public/favicon.svg` 与 `BrandLogo`。
-2. 改 `src/store/use-example-counter.ts` 等持久化 key 的前缀（`dexter-vite.`）。
-3. 复制 `src/features/example/` 开始第一个业务域，然后按它的 README 删掉示例。
-4. 在新目录中运行 `git init`，开始记录自己的提交。
+1. [Download the source archive](https://github.com/CodexterLi/dexter-vite/archive/refs/heads/main.zip) and extract it into a new directory. Keep the license and third-party notices. Update `name` in `package.json`, the title and description in `index.html`, `common.appName` and `home.title` in `src/core/i18n/locales/*`, `public/favicon.svg` and the `BrandLogo` component.
+2. Replace the `dexter-vite.` prefix in storage keys such as the one in `src/store/use-example-counter.ts`.
+3. Copy `src/features/example/` to start your first feature. Follow the [example feature guide](src/features/example/README.md) to remove the demo.
+4. Run `git init` in the new directory to start your own commit history.
 
-## 部署
+## Deployment
 
-`Dockerfile` 两阶段构建：Node 阶段在构建机原生平台上 `pnpm build`（产物与平台无关，构建 ARM64 镜像时不经 QEMU），
-再由 nginx 托管 `dist/`（见 `nginx.conf`：`/assets/` 长缓存，其余路径回落 `index.html` 且不缓存）。
+The multi-stage Dockerfile runs `pnpm build` on the build host’s native architecture, so building an ARM64 image requires no QEMU for the Node.js build step. nginx serves the resulting `dist/` directory. The rules in `nginx.conf` cache hashed assets under `/assets/` for a year and serve `index.html` with `Cache-Control: no-cache` for client-side routes.
 
 ```bash
-docker build -t dexter-vite:local .   # 或 make docker
+docker build -t dexter-vite:local .   # or make docker
 ```
 
-推荐同域部署：反向代理（如 traefik）把 `/api`、`/health` 转给后端、其余转给本镜像，`VITE_API_BASE_URL` 保持为空，
-登录 Cookie 才能同源生效。跨域部署时在构建前设置 `VITE_API_BASE_URL`，并让后端允许 CORS 携带凭证。
+For same-origin deployment, leave `VITE_API_BASE_URL` empty and configure a reverse proxy such as Traefik to route `/api` and `/health` to the backend and everything else to the frontend container. This keeps session cookies on the same origin.
 
-## 许可证
+The included Dockerfile assumes a same-origin API. To use a separate API origin, set `VITE_API_BASE_URL` in the environment where you run `pnpm build` and deploy the resulting `dist/` directory. Configure the backend to allow credentialed CORS requests from the frontend origin. If you build with Docker, update the Dockerfile to pass the variable into the build stage.
 
-本项目采用 [MIT 许可证](LICENSE)。部分国际化代码和 UI 组件的第三方版权声明见 [NOTICE](NOTICE)。
+## License
+
+[MIT](LICENSE). See [NOTICE](NOTICE) for third-party copyright notices covering parts of the i18n code and UI components.

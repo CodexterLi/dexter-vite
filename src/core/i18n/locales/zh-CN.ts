@@ -1,12 +1,10 @@
 import type { Translations } from "./types";
 
 export const zhCN: Translations = {
-  // Locale meta
   locale: {
     localName: "中文",
   },
 
-  // Common
   common: {
     appName: "Dexter Vite",
     loading: "加载中...",
@@ -20,13 +18,11 @@ export const zhCN: Translations = {
     switchLanguage: "切换语言",
   },
 
-  // Navigation
   nav: {
     home: "首页",
     example: "示例",
   },
 
-  // Home
   home: {
     title: "Dexter Vite",
     subtitle: "Vite + React + TypeScript 前端脚手架：路由、数据请求、状态、国际化与主题已经接好。",
@@ -42,7 +38,6 @@ export const zhCN: Translations = {
     exampleEntryDesc: "后端健康检查、Zustand 持久化状态、Toast 与剪贴板",
   },
 
-  // Example feature
   example: {
     title: "示例",
     description:

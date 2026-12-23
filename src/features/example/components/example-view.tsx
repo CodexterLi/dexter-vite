@@ -5,7 +5,6 @@ import { ApiBaseCard } from "./api-base-card";
 import { CounterCard } from "./counter-card";
 import { HealthCard } from "./health-card";
 
-/** Example page: one card per layer the scaffold wires up. */
 export function ExampleView() {
   const { t } = useI18n();
 

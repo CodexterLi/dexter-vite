@@ -36,14 +36,14 @@ Vite + React + TypeScript 的纯客户端 SPA 脚手架，作为新前端项目�
 
 - 某个域专属的组件和 hooks 放在 `src/features/<domain>/`。
 - 每个域的形状相同：`components/`、`hooks/`、可选的 `utils.ts`（配 `utils.test.ts`）、`index.ts` barrel、`README.md`。
-- 通过 barrel 引入域，例如 `@/features/example`。
-- feature 可以 import `@/components/*`、`@/lib`、`@/core`、`@/hooks`、`@/services`、`@/store`、`@/types`、`@/env`。
-- feature 不能 import 另一个 feature 的内部文件；跨域需要的东西上提到共享层。
+- 通过 barrel 引入域（`@/features/<domain>`）；feature 不能 import 另一个 feature，components 永远不 import features（由 ESLint 强制）。
+- feature 可以 import `@/components/*`、`@/lib`、`@/core`、`@/hooks`、`@/store`、`@/types`、`@/env`；服务端数据走 `@/hooks` 的查询 hook，一般不在组件里直接调 `@/services`。
+- 跨域需要的东西上提到共享层。
 - `src/features/example/` 是模板域：复制、改名，做完业务后按它的 README 删除。
 
 ## Naming
 
-- 文件名用 kebab-case，例如 `theme-toggle.tsx`、`use-health-status.ts`。
+- 文件名用 kebab-case（由 `src/lib/structure.test.ts` 校验），例如 `theme-toggle.tsx`、`use-health-status.ts`。
 - React 组件用 PascalCase 导出，例如 `ThemeToggle`。
 - TypeScript 变量和函数用 camelCase。
 - 只有在对接后端 payload、URL 参数、Cookie 或持久化的外部约定时才用 snake_case。

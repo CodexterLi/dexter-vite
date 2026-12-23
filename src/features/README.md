@@ -54,6 +54,6 @@ import { ExampleView } from "@/features/example";
 
 ## Rules
 
-- 一个 feature **可以** import：`@/components/*`、`@/hooks`、`@/services`、`@/store`、`@/types`、`@/lib`、`@/core`、`@/env`。
-- 一个 feature **不得** import 另一个 feature 的内部文件。两域要共享，把它上提到共享层。
+- 一个 feature **可以** import：`@/components/*`、`@/hooks`、`@/store`、`@/types`、`@/lib`、`@/core`、`@/env`；服务端数据通过 `@/hooks` 的查询 hook 获取，一般不在组件里直接调 `@/services`。
+- 一个 feature **不得** import 另一个 feature。两域要共享，把它上提到共享层。
 - `@/components/*` 永远**不 import** `@/features/*`（依赖方向单向）。

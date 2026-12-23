@@ -1,8 +1,3 @@
-/**
- * 复制文本到剪贴板
- * @param text 要复制的文本
- * @returns 是否成功
- */
 export async function copyToClipboard(text?: string): Promise<boolean> {
   try {
     if (!text) return false;
